@@ -6,6 +6,9 @@ public class TwinBee : MonoBehaviour
 {
     //[Header("Movement and camera")]
     //[SerializeField] private float speed = 10f;
+
+    [SerializeField] private int lives = 3;
+
     [Header("Camera and Animator")]
     [SerializeField] Camera camera;
     [SerializeField] Animator animator;
@@ -60,7 +63,10 @@ public class TwinBee : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        if (ScoreManager.scoreManager != null)
+        {
+            ScoreManager.scoreManager.UpdateLives(lives);
+        }
     }
 
     private void Update()
@@ -106,5 +112,23 @@ public class TwinBee : MonoBehaviour
     private void OnShot(InputAction.CallbackContext context)
     {
         mustShot = true;
+    }
+
+    public void TakeDamage()
+    {
+        lives -= 1;
+        if (lives < 0)
+        {
+            lives = 0;
+        }
+        if (ScoreManager.scoreManager != null)
+        {
+            ScoreManager.scoreManager.UpdateLives(lives);
+            if (lives <= 0)
+            {
+                ScoreManager.scoreManager.ShowGameOver();
+                gameObject.SetActive(false);
+            }
+        }
     }
 }

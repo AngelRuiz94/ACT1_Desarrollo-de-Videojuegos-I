@@ -30,6 +30,13 @@ public class Enemy : MonoBehaviour
         }
         else if (other.CompareTag("Player"))
         {
+            Debug.Log("PreTouch!");
+            TwinBee player = other.GetComponent<TwinBee>();
+            if (player != null)
+            {
+                Debug.Log("Touch!");
+                player.TakeDamage();
+            }
             Destroy(gameObject);
         }
     }
