@@ -1,0 +1,57 @@
+# Este .gitignore debe ir en la raíz del proyecto Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# Carpeta de memoria del Profiler
+/[Mm]emoryCaptures/
+
+# Archivos de Asset Store Tools
+/[Aa]ssets/AssetStoreTools*
+
+# Archivos de PlasticSCM / Unity Version Control
+/[Aa]ssets/Plugins/Editor/JetBrains*
+.vs/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Archivos generados por Unity
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Crashlytics generado por Unity3D
+sysinfo.txt
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Crash reports de Windows
+crashlytics-build.properties
+
+# Ignorar archivos de caché de Addressables
+/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
