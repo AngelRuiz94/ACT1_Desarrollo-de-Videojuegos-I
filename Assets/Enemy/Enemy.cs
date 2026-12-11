@@ -4,11 +4,22 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] private float speed = -10f;
     [SerializeField] private float lifeTime = 10f;
-    [SerializeField] private int points = 100;
+    [SerializeField] private int points = 100; 
+    [SerializeField] private bool isDestructible = true; 
+    [SerializeField] private Sprite[] randomSprites;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Destroy(gameObject, lifeTime);
+
+        if (randomSprites != null && randomSprites.Length > 0)
+        {
+            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+            if (sr != null)
+            {
+                sr.sprite = randomSprites[Random.Range(0, randomSprites.Length)];
+            }
+        }
     }
 
     // Update is called once per frame
@@ -21,12 +32,15 @@ public class Enemy : MonoBehaviour
     {
         if (other.CompareTag("Shot"))
         {
-            if (ScoreManager.scoreManager != null)
+            if (isDestructible)
             {
-                ScoreManager.scoreManager.AddScore(points);
+                if (ScoreManager.scoreManager != null)
+                {
+                    ScoreManager.scoreManager.AddScore(points);
+                }
+                Destroy(gameObject);
             }
             Destroy(other.gameObject);
-            Destroy(gameObject);
         }
         else if (other.CompareTag("Player"))
         {

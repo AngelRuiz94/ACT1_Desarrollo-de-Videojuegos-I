@@ -11,6 +11,7 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI livesText;
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private AudioSource backgroundMusic;
     private int currentScore = 0;
 
     private void Awake()
@@ -46,6 +47,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (gameOverPanel != null)
         {
+            backgroundMusic.Stop();
             gameOverPanel.SetActive(true);
         }
         Time.timeScale = 0f;
