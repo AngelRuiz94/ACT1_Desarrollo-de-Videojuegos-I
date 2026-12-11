@@ -1,4 +1,5 @@
-# Este .gitignore debe ir en la raíz del proyecto Unity
+Build_SpaceShooter
+
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/

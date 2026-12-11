@@ -10,6 +10,7 @@ public class ScoreManager : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI livesText;
+    [SerializeField] private GameObject startPanel;
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private AudioSource backgroundMusic;
     private int currentScore = 0;
@@ -23,12 +24,30 @@ public class ScoreManager : MonoBehaviour
     void Start()
     {
         UpdateScore();
+        if (startPanel != null)
+        {
+            startPanel.SetActive(true);
+            Time.timeScale = 0f;
+        }
+        else
+        {
+            Time.timeScale = 1f;
+        }
     }
 
     public void AddScore(int points)
     {
         currentScore += points;
         UpdateScore();
+    }
+
+    public void StartGame()
+    {
+        if (startPanel != null)
+        {
+            startPanel.SetActive(false);
+        }
+        Time.timeScale = 1f;
     }
 
     private void UpdateScore()
